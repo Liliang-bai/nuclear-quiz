@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- saved from url=(0095)file:///C:/Users/Lenovo/Desktop/Major%20homework/nuclear_engineering_quiz_v2_project/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Engineering Academy — Quiz V2</title>
+<style>
+:root{
+  --navy:#06111f;--navy2:#0a1d31;--panel:rgba(11,30,49,.93);
+  --cyan:#65e6ff;--green:#5ee6b0;--gold:#f4c76a;--red:#ff7182;
+  --text:#f4f8fc;--muted:#aabbd0;--line:#29435f
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:#030914}
+body{overflow-x:hidden}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-3;
+ background:
+ radial-gradient(circle at 50% 45%,rgba(34,105,145,.18),transparent 25%),
+ radial-gradient(circle at 10% 10%,rgba(28,117,146,.22),transparent 28%),
+ linear-gradient(rgba(2,10,19,.55),rgba(2,10,19,.86)),
+ repeating-linear-gradient(90deg,transparent 0 79px,rgba(101,230,255,.025) 80px),
+ repeating-linear-gradient(0deg,transparent 0 79px,rgba(101,230,255,.025) 80px);
+}
+body:after{
+ content:"";position:fixed;inset:-20%;z-index:-2;opacity:.24;
+ background:
+ radial-gradient(ellipse at center,transparent 0 29%,rgba(101,230,255,.12) 30% 30.3%,transparent 30.7%),
+ radial-gradient(ellipse at center,transparent 0 42%,rgba(101,230,255,.08) 42.1% 42.3%,transparent 42.7%);
+ animation:reactorPulse 5s ease-in-out infinite;
+}
+@keyframes reactorPulse{50%{transform:scale(1.08);opacity:.38}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes glow{50%{box-shadow:0 0 28px rgba(101,230,255,.22)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.scanline{position:fixed;inset:0;pointer-events:none;z-index:20;background:linear-gradient(transparent,rgba(101,230,255,.035),transparent);height:20%;animation:scan 9s linear infinite}
+.container{width:min(1080px,93%);margin:auto}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:38px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 25px 80px rgba(0,0,0,.48);backdrop-filter:blur(12px);animation:pop .45s ease}
+#intro{text-align:center;overflow:hidden;position:relative}
+.logo{font-size:72px;line-height:1;filter:drop-shadow(0 0 18px rgba(101,230,255,.35));animation:float 4s ease-in-out infinite}
+.eyebrow{letter-spacing:2px;color:var(--cyan);font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2.1rem,6vw,4.8rem);line-height:.98;margin:13px 0}
+h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.25}
+.gradient{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--muted);line-height:1.65}
+.badge{display:inline-block;border:1px solid #31536e;border-radius:999px;padding:7px 12px;color:var(--gold);background:#101f31;font-size:.8rem;font-weight:800}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.feature{border:1px solid var(--line);border-radius:15px;padding:15px;background:rgba(255,255,255,.025)}
+.feature b{display:block;margin-bottom:5px}.feature span{font-size:.82rem;color:var(--muted)}
+button{font:inherit;border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;color:#04131d;background:linear-gradient(90deg,var(--cyan),var(--green));transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.secondary{background:#14283d;color:var(--text);border:1px solid var(--line)}
+.levels{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.level{background:#0d2034;color:var(--muted);border:1px solid var(--line)}
+.level.active{color:#06111f;background:var(--gold);border-color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}
+.controls{display:flex;gap:8px;align-items:center}
+.timer{min-width:105px;text-align:center;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#0a1a2b;font-weight:900;color:var(--green)}
+.timer.warning{color:var(--red);animation:glow 1s infinite}
+.progress{height:8px;background:#13273d;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:.35s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin:12px 0 18px}
+.option{width:100%;text-align:left;margin:8px 0;padding:16px;background:#0a1c2f;color:var(--text);border:1px solid var(--line);border-radius:14px}
+.option:hover{border-color:#4d789b;background:#10263e}.option.correct{border-color:var(--green);background:rgba(94,230,176,.1)}
+.option.wrong{border-color:var(--red);background:rgba(255,113,130,.1);animation:shake .35s}
+.feedback{margin-top:13px;padding:14px;border-radius:13px;border:1px solid var(--line);background:#081829;line-height:1.5}
+.good{border-color:var(--green)}.bad{border-color:var(--red)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.score{font-size:4rem;font-weight:950;text-align:center;margin:10px}
+.rank{text-align:center;color:var(--gold);font-weight:900;font-size:1.1rem}
+.review{margin-top:24px;text-align:left;max-height:330px;overflow:auto}.review div{padding:12px 0;border-bottom:1px solid var(--line)}
+.hidden{display:none!important}
+@media(max-width:800px){.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.card{padding:22px}.features{grid-template-columns:1fr 1fr}.top{align-items:flex-start}.controls{flex-direction:column}.actions{flex-direction:column}.logo{font-size:55px}}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="container">
+
+<section id="intro" class="screen">
+<div class="card">
+  <div class="logo">☢</div>
+  <div class="eyebrow">UNIVERSITY NUCLEAR ENGINEERING ACADEMY</div>
+  <h1>Reactor Core<br><span class="gradient">Knowledge Challenge</span></h1>
+  <p>Enter the simulation chamber and test your understanding of reactor physics, neutron behavior, thermal systems, fuel, shielding, and nuclear safety.</p>
+  <span class="badge">V2 • 10 QUESTIONS • SINGLE ANSWER</span>
+
+  <div class="levels">
+    <button class="level active" data-level="easy" onclick="setLevel(&#39;easy&#39;)">Easy · 90s</button>
+    <button class="level" data-level="medium" onclick="setLevel(&#39;medium&#39;)">Medium · 60s</button>
+    <button class="level" data-level="hard" onclick="setLevel(&#39;hard&#39;)">Hard · 40s</button>
+  </div>
+
+  <div class="features">
+    <div class="feature"><b>⏱ Timed</b><span>Race the reactor clock.</span></div>
+    <div class="feature"><b>⚡ Feedback</b><span>Learn immediately.</span></div>
+    <div class="feature"><b>🎯 Levels</b><span>Choose your challenge.</span></div>
+    <div class="feature"><b>🔊 Audio</b><span>Optional sound effects.</span></div>
+  </div>
+  <button onclick="startQuiz()">Initialize Simulation →</button>
+  <button class="secondary" style="margin-left:7px" onclick="toggleSound()" id="soundBtn">🔊 Sound On</button>
+</div>
+</section>
+
+<section id="quiz" class="screen hidden">
+<div class="card" style="width:100%">
+  <div class="top">
+    <div><div class="eyebrow">NUCLEAR ENGINEERING ACADEMY</div><strong id="levelTitle">EASY MODE</strong></div>
+    <div class="controls">
+      <div id="timer" class="timer">01:30</div>
+      <button class="secondary" onclick="resetQuiz()">Reset</button>
+    </div>
+  </div>
+  <div class="progress"><div id="bar" class="bar"></div></div>
+  <div class="meta"><span id="counter"></span><span id="liveScore">Score: 0</span></div>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <div id="feedback" class="feedback hidden"></div>
+  <div class="actions">
+    <button class="secondary" id="prev" onclick="prevQuestion()">← Previous</button>
+    <button id="next" onclick="nextQuestion()">Next →</button>
+  </div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="secondary" onclick="submitQuiz()">Submit Quiz</button>
+  </div>
+</div>
+</section>
+
+<section id="result" class="screen hidden">
+<div class="card" style="width:100%">
+  <div class="eyebrow" style="text-align:center">SIMULATION COMPLETE</div>
+  <h1 style="text-align:center">Mission Report</h1>
+  <div id="finalScore" class="score"></div>
+  <div id="rank" class="rank"></div>
+  <p id="message" style="text-align:center"></p>
+  <div id="review" class="review"></div>
+  <div style="text-align:center;margin-top:22px"><button onclick="resetQuiz()">Run Simulation Again</button></div>
+</div>
+</section>
+</div>
+
+<script>
+const bank=[
+["What value of k-effective corresponds to a critical reactor?","1.00","0.50","1.50","2.00",0,"Criticality occurs when neutron production equals neutron losses, giving k-effective = 1.00."],
+["In a thermal reactor, what is the principal role of the moderator?","Slow neutrons","Create fission products","Increase gamma energy","Remove all neutrons",0,"A moderator reduces neutron kinetic energy through scattering."],
+["Which isotope is fissile and commonly used in thermal-reactor fuel?","Uranium-235","Uranium-238 only","Oxygen-16","Iron-56",0,"Uranium-235 can sustain a fission chain reaction with thermal neutrons."],
+["Why is primary water in a PWR maintained at high pressure?","To suppress boiling at operating temperature","To stop heat transfer","To eliminate fission products","To make neutrons radioactive",0,"Higher pressure raises water's boiling point, allowing high-temperature heat transfer without bulk boiling."],
+["Which material is especially useful for slowing fast neutrons because it contains abundant hydrogen?","Water","Lead","Tungsten","Steel",0,"Hydrogen-rich water is effective at moderating fast neutrons through scattering."],
+["What does a radioactive half-life represent?","Time for half the radioactive nuclei to decay","Time for all nuclei to decay","Time for radiation to double","Time for the sample to become nonradioactive",0,"Half-life is the time required for half of the radioactive nuclei in a sample to decay."],
+["What is the primary purpose of reactor control rods?","Control reactivity by absorbing neutrons","Generate electrical power","Increase coolant pressure","Create radioactive decay",0,"Control rods use neutron-absorbing materials to regulate the reactor's neutron population and reactivity."],
+["Which component normally carries heat away from the reactor core?","Coolant","Containment structure","Radiation detector","Control console",0,"The coolant transfers thermal energy from the fuel and core to the next stage of the heat-removal system."],
+["What is a major function of nuclear reactor containment?","Limit radioactive releases by providing a physical barrier","Speed up neutrons","Produce fission directly","Replace reactor fuel",0,"Containment is a major engineered barrier intended to limit radioactive material releases."],
+["Which statement best describes nuclear fission?","A heavy nucleus splits into smaller nuclei and releases energy","Two electrons combine into a nucleus","A nucleus absorbs all gamma rays","A coolant molecule splits into neutrons",0,"Fission is the splitting of a heavy nucleus into smaller nuclei, accompanied by energy release and usually additional neutrons."]
+];
+
+let level="easy", seconds=90, timerId=null, current=0, answers=Array(10).fill(null), sound=true, audioCtx=null, submitted=false;
+
+function setLevel(l){
+ level=l; seconds=l==="easy"?90:l==="medium"?60:40;
+ document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",x.dataset.level===l));
+}
+function startQuiz(){
+ current=0; answers=Array(10).fill(null); submitted=false;
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("levelTitle").textContent=level.toUpperCase()+" MODE";
+ startTimer(); render();
+ beep(660,.08);
+}
+function startTimer(){
+ clearInterval(timerId); let left=seconds; updateTimer(left);
+ timerId=setInterval(()=>{left--;updateTimer(left);if(left<=0){clearInterval(timerId);timeUp()}},1000);
+}
+function updateTimer(s){
+ const m=String(Math.floor(s/60)).padStart(2,"0"), sec=String(s%60).padStart(2,"0");
+ const el=document.getElementById("timer");el.textContent=`${m}:${sec}`;el.classList.toggle("warning",s<=10);
+}
+function timeUp(){beep(180,.3);submitQuiz(true)}
+function render(){
+ const x=bank[current], labels=[x[1],x[2],x[3],x[4]];
+ document.getElementById("counter").textContent=`Question ${current+1} of 10`;
+ document.getElementById("liveScore").textContent=`Score: ${answers.filter((v,i)=>v===bank[i][5]).length}`;
+ document.getElementById("bar").style.width=`${(current+1)*10}%`;
+ document.getElementById("question").textContent=x[0];
+ const box=document.getElementById("options");box.innerHTML="";
+ labels.forEach((t,i)=>{
+  const b=document.createElement("button");b.className="option";b.textContent=`${String.fromCharCode(65+i)}. ${t}`;
+  b.onclick=()=>choose(i);
+  if(answers[current]!==null){b.disabled=true;if(i===x[5])b.classList.add("correct");if(i===answers[current]&&i!==x[5])b.classList.add("wrong")}
+  box.appendChild(b);
+ });
+ const fb=document.getElementById("feedback");
+ if(answers[current]!==null){
+  fb.classList.remove("hidden");const good=answers[current]===x[5];
+  fb.className="feedback "+(good?"good":"bad");
+  fb.textContent=good?"✓ Correct — "+x[6]:"✗ Not quite. Correct answer: "+labels[x[5]]+". "+x[6];
+ }else fb.className="feedback hidden";
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").textContent=current===9?"Last Question":"Next →";
+}
+function choose(i){
+ if(answers[current]!==null)return;
+ answers[current]=i; const good=i===bank[current][5]; beep(good?880:220,.1); render();
+}
+function prevQuestion(){if(current>0){current--;render();}}
+function nextQuestion(){if(current<9){current++;render();}}
+function submitQuiz(force=false){
+ if(!force && answers.some(v=>v===null) && !confirm("Some questions are unanswered. Submit anyway?"))return;
+ clearInterval(timerId);submitted=true;
+ document.getElementById("quiz").classList.add("hidden");document.getElementById("result").classList.remove("hidden");
+ const score=answers.reduce((n,v,i)=>n+(v===bank[i][5]?1:0),0);
+ document.getElementById("finalScore").textContent=`${score} / 10`;
+ document.getElementById("rank").textContent=score===10?"REACTOR EXPERT":score>=8?"ADVANCED TRAINEE":score>=6?"REACTOR TRAINEE":"CADET — KEEP TRAINING";
+ document.getElementById("message").textContent=score>=8?"Excellent work. Your fundamentals are strong.":score>=6?"Solid foundation. Review the missed concepts and try a harder level.":"Keep practicing the fundamentals, then run the simulation again.";
+ const r=document.getElementById("review");r.innerHTML="<h3>Answer Review</h3>";
+ bank.forEach((x,i)=>{let d=document.createElement("div");let chosen=answers[i]===null?"Not answered":x[1+answers[i]];d.innerHTML=`<b>${i+1}. ${x[0]}</b><br><small>Your answer: ${chosen}<br>Correct answer: ${x[1+x[5]]}</small>`;r.appendChild(d)});
+ beep(score>=7?990:330,.18);
+}
+function resetQuiz(){clearInterval(timerId);document.getElementById("quiz").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("intro").classList.remove("hidden");}
+function toggleSound(){sound=!sound;document.getElementById("soundBtn").textContent=sound?"🔊 Sound On":"🔇 Sound Off";if(sound)beep(660,.08)}
+function beep(freq,dur){
+ if(!sound)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+ }catch(e){}
+}
+</script>
+
+</body></html>
